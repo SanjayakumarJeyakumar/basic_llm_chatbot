@@ -5,13 +5,15 @@ from google import genai
 from google.genai import types
 import json
 from pathlib import Path
+# Project folder
+BASE_DIR = Path(__file__).resolve().parent
 
-
-env_path = Path(__file__).resolve().parent / ".env"
-load_dotenv(dotenv_path=env_path, override=True)
+# Load environment variables
+load_dotenv(BASE_DIR / ".env", override=True)
 
 MAX_MESSAGES = 10
 
+# Load API key
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
@@ -22,8 +24,8 @@ client = genai.Client(api_key=api_key)
 
 # Create conversation history
 chat_history = []
-HISTORY_FILE = "chat_history.json"
-# Load previous conversation history
+
+HISTORY_FILE = Path(__file__).resolve().parent / "chat_history.json"# Load previous conversation history
 try:
     with open(HISTORY_FILE, "r", encoding="utf-8") as file:
         saved_history = json.load(file)
