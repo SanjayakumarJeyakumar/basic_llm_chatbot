@@ -69,7 +69,9 @@ while True:
                 Explain concepts in simple language.
                 Give practical examples.
                 Use headings and bullet points.
-                """
+                """,
+                temperature=0.5,
+                max_output_tokens=500
             )
         )
 

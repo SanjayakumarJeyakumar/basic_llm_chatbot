@@ -1,4 +1,14 @@
+# Environment variables
 .env
+.env.*
+
+# Python environment
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Conversation history
+chat_history.json
