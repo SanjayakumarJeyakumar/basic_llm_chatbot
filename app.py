@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-
+import json
 from pathlib import Path
 
 
@@ -22,7 +22,22 @@ client = genai.Client(api_key=api_key)
 
 # Create conversation history
 chat_history = []
+HISTORY_FILE = "chat_history.json"
+# Load previous conversation history
+try:
+    with open(HISTORY_FILE, "r", encoding="utf-8") as file:
+        saved_history = json.load(file)
 
+    chat_history = [
+        types.Content.model_validate(message)
+        for message in saved_history
+    ]
+
+    print("Previous conversation loaded!")
+
+except FileNotFoundError:
+    chat_history = []
+    print("Starting a new conversation!")
 print("Welcome to My AI Chatbot!")
 print("Type 'exit' to stop the chatbot.")
 
@@ -87,6 +102,16 @@ while True:
                     parts=[types.Part(text=ai_response)]
                 )
             )
+
+        # Save conversation history
+        with open(HISTORY_FILE, "w", encoding="utf-8") as file:
+            json.dump(
+        [message.model_dump(exclude_none=True) for message in chat_history],
+        file,
+        indent=4
+    )
+
+        print("Conversation saved!")
 
         # Limit conversation history
 
